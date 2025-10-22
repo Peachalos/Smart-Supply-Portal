@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Supply Portal</title>
+  <style>
+    :root{--bg:#0e1320;--card:#161b2b;--muted:#8b95a7;--acc:#7c9cff;--acc2:#00d3a7;--white:#f5f7fb}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:linear-gradient(180deg,#0b1020,#0e1320);color:var(--white)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1080px;margin:0 auto;padding:24px}
+    /* NAV */
+    nav{position:sticky;top:0;backdrop-filter:saturate(140%) blur(6px);background:rgba(14,19,32,.7);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .navwrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:36px;height:36px;border-radius:10px;background:conic-gradient(from 140deg at 50% 50%, var(--acc), var(--acc2));box-shadow:0 4px 20px rgba(0,211,167,.35)}
+    .brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+    .navlinks{display:flex;gap:14px}
+    .navlinks a{padding:10px 12px;border-radius:10px;color:var(--muted)}
+    .navlinks a.active,.navlinks a:hover{color:var(--white);background:rgba(124,156,255,.14)}
+    .menuBtn{display:none}
+    @media (max-width:800px){
+      .navlinks{display:none}
+      .menuBtn{display:inline-flex;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--white);padding:10px 12px;border-radius:10px}
+      .mobile{display:none;flex-direction:column;gap:8px;margin-top:10px}
+      .mobile a{padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted)}
+      .mobile a:hover{background:rgba(124,156,255,.14);color:var(--white)}
+    }
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;padding:40px 0}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,156,255,.14);padding:6px 10px;border-radius:999px;color:#dfe6ff;font-size:12px;border:1px solid rgba(124,156,255,.3)}
+    .title{font-size:38px;line-height:1.1;margin:14px 0 10px}
+    .subtitle{color:var(--muted);font-size:16px;max-width:56ch}
+    .cta{display:flex;gap:12px;margin-top:16px}
+    .btn{padding:12px 16px;border-radius:12px;font-weight:600;border:1px solid rgba(255,255,255,.12);}
+    .btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#001018;border:none;box-shadow:0 10px 30px rgba(0,211,167,.35)}
+    .btn.ghost{background:rgba(255,255,255,.04);color:var(--white)}
+    .glass{background:radial-gradient(1200px 600px at 20% -20%, rgba(124,156,255,.18), transparent),
+           radial-gradient(1000px 500px at 120% -10%, rgba(0,211,167,.18), transparent);
+           border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px}
+    .phone{height:340px;border-radius:26px;background:linear-gradient(180deg,#1a2136,#0f1526);border:1px solid rgba(255,255,255,.06);padding:16px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+    .screen{position:absolute;inset:12px;border-radius:18px;background:linear-gradient(180deg,#0f1423,#0a0f1d);border:1px solid rgba(255,255,255,.06);padding:10px}
+    .chip{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:10px}
+    .tile{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px;margin:6px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:540px){.grid{grid-template-columns:1fr}}
+
+    /* FEATURES */
+    .section{padding:12px 0 28px}
+    .kicker{font-size:12px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    .card h3{margin:6px 0 8px}
+    .card p{color:var(--muted)}
+    @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+    @media (max-width:540px){.cards{grid-template-columns:1fr}}
+
+    /* TABLE */
+    table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+    th,td{padding:12px 14px;text-align:left}
+    thead{background:rgba(255,255,255,.04)}
+    tbody tr{border-top:1px solid rgba(255,255,255,.06)}
+    .status{padding:4px 8px;border-radius:999px;font-size:12px}
+    .ok{background:rgba(0,211,167,.14);color:#7cf1d7;border:1px solid rgba(0,211,167,.35)}
+    .warn{background:rgba(255,196,32,.14);color:#ffe59c;border:1px solid rgba(255,196,32,.35)}
+
+    footer{color:var(--muted);text-align:center;padding:40px 0}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container navwrap">
+      <div class="brand"><div class="logo"></div><h1>Smart Supply Portal</h1></div>
+      <div class="navlinks" id="navlinks">
+        <a href="#features" class="active">ฟีเจอร์</a>
+        <a href="#demo">สาธิต</a>
+        <a href="#get">เริ่มต้นใช้งาน</a>
+      </div>
+      <button class="menuBtn" id="menuBtn">เมนู</button>
+    </div>
+    <div class="container mobile" id="mobileMenu">
+      <a href="#features">ฟีเจอร์</a>
+      <a href="#demo">สาธิต</a>
+      <a href="#get">เริ่มต้นใช้งาน</a>
+    </div>
+  </nav>
+
+  <header class="container hero">
+    <div>
+      <span class="badge">เวอร์ชันต้นแบบ (Prototype) — เว็บ + แอป</span>
+      <h2 class="title">พอร์ทัลติดตามการจัดซื้อ–ขนส่ง<br/>แบบเรียลไทม์สำหรับทีมโลจิสติกส์</h2>
+      <p class="subtitle">สร้างใบสั่งซื้อ อัปเดตสถานะขนส่ง สแกนรับสินค้า และดูแดชบอร์ด KPI ได้ในที่เดียว เชื่อมต่อ Google Sheets / Firebase และรองรับมือถือ</p>
+      <div class="cta">
+        <a class="btn primary" href="#get">เริ่มต้นใน 5 นาที</a>
+        <a class="btn ghost" href="#demo">ดูสาธิต</a>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="phone">
+        <div class="screen">
+          <div class="chip">📦 สถานะพัสดุวันนี้ · <span id="today"></span></div>
+          <div class="grid">
+            <div class="tile">เลข: <b>TRK-1001</b><br/><span class="status ok">On-Time</span></div>
+            <div class="tile">เลข: <b>TRK-1002</b><br/><span class="status warn">Delay</span></div>
+            <div class="tile">เลข: <b>TRK-1003</b><br/><span class="status ok">Delivered</span></div>
+          </div>
+          <div class="tile" style="margin-top:12px">แนะนำ: ส่งเส้นทาง A → C → B เพื่อลดเวลา 18%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section" id="features">
+    <div class="kicker">Features</div>
+    <h2>ฟีเจอร์หลัก</h2>
+    <div class="cards">
+      <div class="card"><h3>🧾 สร้างใบสั่งซื้อออนไลน์</h3><p>ฟอร์ม PO บนเว็บ บันทึกลงฐานข้อมูล และส่งอนุมัติได้</p></div>
+      <div class="card"><h3>🚚 ติดตามการขนส่ง</h3><p>สร้างเลข Tracking และอัปเดตสถานะได้จากมือถือ</p></div>
+      <div class="card"><h3>📥 ยืนยันการรับสินค้า</h3><p>สแกน QR ยืนยันการรับ ลดข้อผิดพลาดเอกสาร</p></div>
+      <div class="card"><h3>📊 KPI & Dashboard</h3><p>ดู On-Time Delivery, ยอดรายเดือน, สถานะปัจจุบัน</p></div>
+      <div class="card"><h3>🔔 แจ้งเตือนอัตโนมัติ</h3><p>เชื่อม LINE Notify / อีเมล เมื่อพบ Delay หรือของใกล้หมด</p></div>
+      <div class="card"><h3>🧠 AI เสริมการตัดสินใจ</h3><p>Forecast ความต้องการและแนะนำเส้นทางเบื้องต้น</p></div>
+    </div>
+  </main>
+
+  <section class="container section" id="demo">
+    <div class="kicker">Demo</div>
+    <h2>ตารางสถานะตัวอย่าง</h2>
+    <table>
+      <thead><tr><th>Tracking</th><th>ปลายทาง</th><th>สถานะ</th><th>ETA</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="container section" id="get">
+    <div class="kicker">Get Started</div>
+    <h2>เริ่มต้นใช้งานใน 5 นาที</h2>
+    <ol>
+      <li>ดาวน์โหลดไฟล์นี้เป็น <b>index.html</b> แล้วเปิดด้วย VS Code</li>
+      <li>ลงส่วนขยาย <b>Live Server</b> จากนั้นคลิก “Go Live” เพื่อรันเว็บ</li>
+      <li>แก้ไขข้อมูลตัวอย่างในสคริปต์ (อาร์เรย์ <code>data</code>) ให้เป็นของจริง</li>
+      <li>ถ้าต้องการเชื่อมฐานข้อมูล ให้ต่อ Google Sheets API หรือ Firebase</li>
+    </ol>
+    <p style="color:var(--muted)">*ไฟล์เดียวนี้เป็น Prototype—ต่อยอดแยกไฟล์ JS/CSS, เพิ่มหน้า Login, และเชื่อมฐานข้อมูลได้ทันที</p>
+  </section>
+
+  <footer>© 2025 Smart Supply Portal — SUT Logistics Project</footer>
+
+  <script>
+    // today label
+    const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('th-TH',{day:'2-digit',month:'short'});
+
+    // demo table data (แก้ไขเป็นข้อมูลจริงของทีมได้เลย)
+    const data=[
+      {trk:'TRK-1001', dest:'ขอนแก่น', status:'On-Time', eta:'วันนี้ 15:30'},
+      {trk:'TRK-1002', dest:'นครราชสีมา', status:'Delay', eta:'พรุ่งนี้ 10:00'},
+      {trk:'TRK-1003', dest:'อุดรธานี', status:'Delivered', eta:'ส่งสำเร็จ'},
+      {trk:'TRK-1004', dest:'กทม.', status:'On-Time', eta:'วันนี้ 18:10'}
+    ];
+    const tbody=document.getElementById('rows');
+    const pill=(s)=>`<span class="status ${s==='Delay'?'warn':'ok'}">${s}</span>`;
+    tbody.innerHTML=data.map(r=>`<tr><td>${r.trk}</td><td>${r.dest}</td><td>${pill(r.status)}</td><td>${r.eta}</td></tr>`).join('');
+
+    // mobile menu
+    const btn=document.getElementById('menuBtn');
+    const menu=document.getElementById('mobileMenu');
+    btn&&btn.addEventListener('click',()=>{
+      menu.style.display=menu.style.display==='flex'?'none':'flex';
+    });
+  </script>
+</body>
+</html>
